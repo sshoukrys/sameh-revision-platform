@@ -439,7 +439,7 @@ function openSubject(s){
   state.subject = s; state.mode = "all";
   $("subject-title").textContent = "مراجعة قبل الإمتحان";
   $("subject-kicker").textContent = s.name + " — الترم الأول 2026 / 2027";
-  $("subject-sub").textContent = s.sub + " — " + s.lessonCount + " درس و" + s.qCount + " سؤال. اختار وحدة كاملة أو درس واحد أو المادة كلها.";
+  $("subject-sub").innerHTML = "<bdi>" + esc(s.sub) + "</bdi> — <bdi>" + s.lessonCount + " درس و" + s.qCount + " سؤال. اختار وحدة كاملة أو درس واحد أو المادة كلها.</bdi>";
   var uc = $("unit-cards"); uc.innerHTML = "";
   function card(mode, tag, title, desc){
     var b = document.createElement("button");
@@ -490,7 +490,7 @@ function selectMode(mode){
   document.querySelectorAll("[data-mode]").forEach(function(card){
     card.setAttribute("aria-checked", card.getAttribute("data-mode") === mode ? "true" : "false");
   });
-  $("choice-label").textContent = modeTitle(mode) + " (" + poolFor(mode).length + " سؤال)";
+  $("choice-label").innerHTML = "<bdi>" + esc(modeTitle(mode)) + "</bdi> (<bdi>" + poolFor(mode).length + " سؤال</bdi>)";
 }
 
 function showScreen(name){
@@ -529,7 +529,7 @@ function startExam(){
   state.answers = state.questions.map(function(){ return -1; });
   state.current = 0; state.startedAt = Date.now(); state.showAll = false;
   $("quiz-title").textContent = "مراجعة قبل الإمتحان";
-  $("quiz-subtitle").textContent = modeTitle(state.mode);
+  $("quiz-subtitle").innerHTML = "<bdi>" + esc(modeTitle(state.mode)) + "</bdi>";
   buildDots(); renderQuestion(); showScreen("quiz");
   $("q-text").focus({preventScroll:true});
 }
@@ -631,7 +631,7 @@ function finishExam(){
   var pct = total ? Math.round(correct / total * 100) : 0;
   var name = $("student-name").value.trim();
   $("result-title").textContent = "مراجعة قبل الإمتحان";
-  $("result-subtitle").textContent = (name ? "نتيجتك يا " + name : "نتيجتك") + " — " + modeTitle(state.mode);
+  $("result-subtitle").innerHTML = "<bdi>" + esc(name ? "نتيجتك يا " + name : "نتيجتك") + "</bdi> — <bdi>" + esc(modeTitle(state.mode)) + "</bdi>";
   $("score-pct").textContent = pct + "%";
   $("score-frac").textContent = correct + " من " + total;
   $("ring-fg").style.strokeDashoffset = String(465 - 465 * pct / 100);
